@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1",
+    "title": "Backend API Mimarisinin Kurulması",
+    "description": "Node.js ve Express.js kullanılarak temel REST API yapısının oluşturulması.",
+    "status": "completed",
+    "priority": "high",
+    "assignee": "Asya Düzgün",
+    "createdAt": "2026-12-10T10:00:00.000Z"
+  },
+  {
+    "id": "2",
+    "title": "Postman Test Senaryolarının Hazırlanması",
+    "description": "Tüm CRUD uç noktalarının Postman üzerinden doğrulanması.",
+    "status": "completed",
+    "priority": "high",
+    "assignee": "Ahmet Yılmaz",
+    "createdAt": "2026-12-10T11:30:00.000Z"
+  }
+]
