@@ -1,6 +1,7 @@
 const express = require('express');
 const logger = require('./middlewares/logger');
 const taskRoutes = require('./routes/taskRoutes');
+const reportRoutes = require('./routes/reportRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -17,6 +18,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/tasks', taskRoutes);
+app.use('/reports', reportRoutes);
 
 app.use((req, res) => {
   res.status(404).json({

@@ -1,6 +1,6 @@
 # TASKFLOW - Görev ve Proje Yönetim Sistemi REST API
 
-**TASKFLOW**, yazılım şirketleri ve geliştirme ekiplerinin proje içindeki görevleri oluşturmasını, ekip üyelerine atamasını, önceliklendirmesini ve durumlarını takip etmesini sağlayan **Node.js** ve **Express.js** tabanlı bir REST API uygulamasıdır.
+**TASKFLOW**, yazılım şirketleri ve geliştirme ekiplerinin proje içindeki görevleri oluşturmasını, ekip üyelerine atamasını, önceliklendirmesini, filtrelemesini ve durumlarını raporlamasını sağlayan **Node.js** ve **Express.js** tabanlı bir REST API uygulamasıdır.
 
 Bu proje, **TNC Group - Software Persona Yazılım Mesleki Geliştirme Programı (1. Hafta: Backend Geliştirme)** bitirme projesi kapsamında geliştirilmiştir.
 
@@ -9,7 +9,8 @@ Bu proje, **TNC Group - Software Persona Yazılım Mesleki Geliştirme Programı
 ## Kullanılan Teknolojiler
 
 * **Node.js** (Çalışma ortamı)
-* **Express.js** (Web sunucusu ve yönlendirme framework'ü)
+* **Express.js** (Web sunucusu ve modüler yönlendirme framework'ü)
+* **Custom Middlewares** (İstek loglama ve veri doğrulama / validation katmanları)
 * **File System (`fs`) & JSON** (Kalıcı veri depolama ve log yönetimi)
 * **Postman** (API uç noktalarının test edilmesi)
 
@@ -22,9 +23,11 @@ taskflow-api/
 ├── data/
 │   └── tasks.json                 # Görev verilerinin tutulduğu JSON dosyası
 ├── middlewares/
-│   └── logger.js                  # Tüm API isteklerini konsola ve logs.txt dosyasına kaydeden middleware
+│   ├── logger.js                  # Tüm API isteklerini konsola ve logs.txt dosyasına kaydeden middleware
+│   └── validateTask.js            # Görev oluşturma isteklerinde alan doğrulaması yapan middleware
 ├── routes/
-│   └── taskRoutes.js              # Görev yönetimi CRUD endpoint'leri
+│   ├── taskRoutes.js              # Görev yönetimi CRUD, filtreleme ve arama endpoint'leri
+│   └── reportRoutes.js            # İstatistiksel raporlama ve sistem özeti endpoint'leri
 ├── screenshots/                   # Postman test ekran görüntüleri
 │   ├── 1-gorev-listeleme.png
 │   ├── 2-gorev-detay.png

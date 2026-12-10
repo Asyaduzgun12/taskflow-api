@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const validateTask = require('../middlewares/validateTask');
 
 const router = express.Router();
 const dataPath = path.join(__dirname, '..', 'data', 'tasks.json');
@@ -14,10 +15,67 @@ const writeTasks = (tasks) => {
   fs.writeFileSync(dataPath, JSON.stringify(tasks, null, 2), 'utf-8');
 };
 
-// 1. TÜM GÖREVLERİ LİSTELEME (GET /tasks)
-router.get('/', (req, res) => {
+
+router.get('/search', (req, res) => {
+  try {
+    const { keyword } = req.query;
+    if (!keyword) {
+      return res.status(400).json({ success: false, message: 'Arama için keyword parametresi gereklidir.' });
+    }
+
+    const tasks = readTasks();
+    const lowerKeyword = keyword.toLowerCase();
+    const results = tasks.filter(
+      (t) =>
+        t.title.toLowerCase().includes(lowerKeyword) ||
+        (t.description && t.description.toLowerCase().includes(lowerKeyword))
+    );
+
+    res.status(200).json({
+      success: true,
+      count: results.length,
+      data: results
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Arama sırasında hata oluştu.' });
+  }
+});
+
+
+router.get('/assignee/:name', (req, res) => {
   try {
     const tasks = readTasks();
+    const targetName = req.params.name.toLowerCase();
+    const results = tasks.filter((t) => t.assignee.toLowerCase().includes(targetName));
+
+    res.status(200).json({
+      success: true,
+      count: results.length,
+      data: results
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Kullanıcı görevleri listelenirken hata oluştu.' });
+  }
+});
+
+
+router.get('/', (req, res) => {
+  try {
+    let tasks = readTasks();
+    const { status, priority, sort } = req.query;
+
+    if (status) {
+      tasks = tasks.filter((t) => t.status === status);
+    }
+
+    if (priority) {
+      tasks = tasks.filter((t) => t.priority === priority);
+    }
+
+    if (sort === 'createdAt') {
+      tasks.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    }
+
     res.status(200).json({
       success: true,
       count: tasks.length,
@@ -28,7 +86,7 @@ router.get('/', (req, res) => {
   }
 });
 
-// 2. TEK BİR GÖREVİN DETAYINI GÖRME (GET /tasks/:id)
+
 router.get('/:id', (req, res) => {
   try {
     const tasks = readTasks();
@@ -47,26 +105,19 @@ router.get('/:id', (req, res) => {
   }
 });
 
-// 3. YENİ GÖREV EKLEME (POST /tasks)
-router.post('/', (req, res) => {
+
+router.post('/', validateTask, (req, res) => {
   try {
     const { title, description, status, priority, assignee } = req.body;
-
-    if (!title || !assignee) {
-      return res.status(400).json({
-        success: false,
-        message: 'Görev başlığı (title) ve atanan kişi (assignee) zorunludur.'
-      });
-    }
 
     const tasks = readTasks();
     const newTask = {
       id: Date.now().toString(),
-      title,
-      description: description || '',
+      title: title.trim(),
+      description: description.trim(),
       status: status || 'pending',
-      priority: priority || 'medium',
-      assignee,
+      priority,
+      assignee: assignee.trim(),
       createdAt: new Date().toISOString()
     };
 
@@ -83,7 +134,7 @@ router.post('/', (req, res) => {
   }
 });
 
-// 4. GÖREV GÜNCELLEME (PUT /tasks/:id)
+
 router.put('/:id', (req, res) => {
   try {
     const tasks = readTasks();
@@ -112,7 +163,7 @@ router.put('/:id', (req, res) => {
   }
 });
 
-// 5. GÖREV SİLME (DELETE /tasks/:id)
+
 router.delete('/:id', (req, res) => {
   try {
     const tasks = readTasks();
