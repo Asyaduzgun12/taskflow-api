@@ -8,11 +8,35 @@ Bu proje, **TNC Group - Software Persona Yazılım Mesleki Geliştirme Programı
 
 ## Kullanılan Teknolojiler
 
-* **Node.js** (Çalışma ortamı)
-* **Express.js** (Web sunucusu ve modüler yönlendirme framework'ü)
-* **Custom Middlewares** (İstek loglama ve veri doğrulama / validation katmanları)
-* **File System (`fs`) & JSON** (Kalıcı veri depolama ve log yönetimi)
-* **Postman** (API uç noktalarının test edilmesi)
+- **Node.js** (Çalışma ortamı)
+- **Express.js** (Web sunucusu ve modüler yönlendirme framework'ü)
+- **Custom Middlewares** (İstek loglama ve veri doğrulama / validation katmanları)
+- **File System (`fs`) & JSON** (Kalıcı veri depolama ve log yönetimi)
+- **Postman** (API uç noktalarının test edilmesi)
+
+---
+
+## Kurulum ve Çalıştırma Adımları
+
+Projeyi yerel ortamınızda çalıştırmak için aşağıdaki adımları izleyebilirsiniz:
+
+1. Depoyu bilgisayarınıza klonlayın:
+   ```bash
+   git clone [https://github.com/Asyaduzgun12/taskflow-api.git](https://github.com/Asyaduzgun12/taskflow-api.git)
+   ```
+2. Proje dizinine geçin:
+   ```bash
+   cd taskflow-api
+   ```
+3. Gerekli bağımlılıkları yükleyin:
+   ```bash
+   npm install
+   ```
+4. Uygulamayı başlatın:
+   ```bash
+   npm start
+   ```
+   *(Geliştirme modunda çalıştırmak için `npm run dev` komutunu kullanabilirsiniz.)*
 
 ---
 
@@ -39,3 +63,4 @@ taskflow-api/
 ├── PROJE_TANITIM_DOKUMANI.md      # Proje amaç, senaryo ve sistem özeti dokümanı
 ├── README.md                      # Kurulum ve kullanım kılavuzu
 └── server.js                      # Ana sunucu giriş dosyası
+```
